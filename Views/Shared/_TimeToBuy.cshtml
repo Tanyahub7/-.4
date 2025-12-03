@@ -1,0 +1,6 @@
+@inject ViewTask.Services.ITimeService TimeService
+
+<div style="border: 2px solid red; padding: 10px; margin-top: 20px;">
+    <h3>It's time to shopping!</h3>
+    <p>@TimeService.GetTimeForTomorrow() <span style="float:right; color: red;">Partial view</span></p>
+</div>

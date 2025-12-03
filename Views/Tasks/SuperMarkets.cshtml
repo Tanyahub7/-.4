@@ -1,0 +1,16 @@
+@{
+    ViewData["Title"] = "SuperMarkets";
+    var markets = ViewBag.Markets as List<string>;
+}
+
+<div class="text-center">
+    <h1>Our Supermarkets</h1>
+    <h3>There are @markets.Count markets:</h3>
+    
+    <ul style="list-style: none; padding: 0;">
+        @foreach (var m in markets)
+        {
+            <li style="margin: 10px 0;">@m</li>
+        }
+    </ul>
+</div>

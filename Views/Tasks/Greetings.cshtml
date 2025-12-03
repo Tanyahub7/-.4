@@ -1,0 +1,30 @@
+@{
+    ViewData["Title"] = "Greetings";
+    string myMessage = "Hello C# Marathon!";
+    string greeting = "Welcome to our project!";
+    var now = DateTime.Now;
+    
+    string timeOfDayGreeting = "";
+    if (now.Hour < 12) timeOfDayGreeting = "Good Morning!";
+    else if (now.Hour < 18) timeOfDayGreeting = "Good Afternoon!";
+    else timeOfDayGreeting = "Good Evening!";
+}
+
+<h1>Greetings</h1>
+<p>The value of myMessage is: @myMessage</p>
+<p>The greeting is: @greeting</p>
+<p>Here in Ukraine: <span style="text-decoration: underline;">@now.DayOfWeek</span></p>
+<p>We wish you: <span style="text-decoration: underline;">@timeOfDayGreeting</span></p>
+<p>Today is <span style="text-decoration: underline;">@now.DayOfWeek</span></p>
+
+<table class="table table-bordered" style="width: 200px;">
+    <thead>
+        <tr><th>Name</th><th>Value</th></tr>
+    </thead>
+    <tbody>
+        <tr><td>Day</td><td>@now.Day</td></tr>
+        <tr><td>Hour</td><td>@now.Hour</td></tr>
+        <tr><td>Minute</td><td>@now.Minute</td></tr>
+        <tr><td>Second</td><td>@now.Second</td></tr>
+    </tbody>
+</table>

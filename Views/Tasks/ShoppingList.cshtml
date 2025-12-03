@@ -1,0 +1,19 @@
+@model Dictionary<string, int>
+@{
+    ViewData["Title"] = "Shopping List";
+}
+
+<div class="text-center">
+    <h1>Our shopping list</h1>
+    <table class="table table-bordered" style="width: 300px; margin: 0 auto;">
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Key</td>
+                <td>@item.Value</td>
+            </tr>
+        }
+    </table>
+
+    <partial name="_TimeToBuy" />
+</div>

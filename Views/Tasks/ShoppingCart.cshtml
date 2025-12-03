@@ -1,0 +1,45 @@
+@{
+    ViewData["Title"] = "Shopping Cart";
+    // Дані для списків
+    var markets = new SelectList(new[] { "WellMart", "Silpo", "ATB" });
+    var products = new MultiSelectList(new[] { "Bread", "Milk", "Cheese", "Sausage" });
+}
+
+<div class="text-center">
+    <h1>Your shopping cart</h1>
+    <p>Input your fullname:</p>
+    
+    @using (Html.BeginForm("ShoppingCart", "Tasks", FormMethod.Post))
+    {
+        <div style="margin-bottom: 10px;">
+            @Html.TextBox("fullname", "", new { @class = "form-control", style = "width: 300px; margin: 0 auto;" })
+        </div>
+
+        <p>Input your address :</p>
+        <div style="margin-bottom: 10px;">
+            @Html.TextBox("address", "", new { @class = "form-control", style = "width: 300px; margin: 0 auto;" })
+        </div>
+
+        <div style="margin-bottom: 10px;">
+            @Html.DropDownList("market", markets, new { @class = "form-control", style = "width: 300px; margin: 0 auto;" })
+        </div>
+
+        <div style="text-align: left; width: 300px; margin: 0 auto;">
+            @for (int i = 1; i <= 3; i++)
+            {
+                var date = DateTime.Now.AddDays(i);
+                <div>
+                    @Html.RadioButton("shipDate", date) @date
+                </div>
+            }
+        </div>
+
+        <div style="margin-top: 10px;">
+            @Html.ListBox("products", products, new { @class = "form-control", style = "width: 300px; margin: 0 auto; height: 100px;" })
+        </div>
+
+        <div style="margin-top: 10px;">
+            <input type="submit" value="Send" class="btn btn-default" style="border: 1px solid gray;" />
+        </div>
+    }
+</div>
