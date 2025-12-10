@@ -1,0 +1,9 @@
+@model ViewTask.Models.Product
+@{ ViewData["Title"] = "Details"; }
+
+<h1>Product Details</h1>
+<p><strong>ID:</strong> @Model.Id</p>
+<p><strong>Name:</strong> @Model.Name</p>
+<p><strong>Price:</strong> @Model.Price</p>
+
+<a asp-action="Index">Back to list</a>

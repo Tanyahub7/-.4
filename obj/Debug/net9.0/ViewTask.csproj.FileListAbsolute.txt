@@ -95,3 +95,4 @@ C:\Users\Safronnovaaa\Desktop\C#2\ViewTask\obj\Debug\net9.0\refint\ViewTask.dll
 C:\Users\Safronnovaaa\Desktop\C#2\ViewTask\obj\Debug\net9.0\ViewTask.pdb
 C:\Users\Safronnovaaa\Desktop\C#2\ViewTask\obj\Debug\net9.0\ViewTask.genruntimeconfig.cache
 C:\Users\Safronnovaaa\Desktop\C#2\ViewTask\obj\Debug\net9.0\ref\ViewTask.dll
+C:\Users\Safronnovaaa\Desktop\C#2\ViewTask\obj\Debug\net9.0\ViewTask.sourcelink.json

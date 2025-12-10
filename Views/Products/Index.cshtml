@@ -1,0 +1,40 @@
+@model List<ViewTask.Models.Product>
+@{ ViewData["Title"] = "Products"; }
+
+<h1>Product List</h1>
+
+<!-- Форма фільтрації -->
+<form method="get" asp-action="Index">
+    <input type="text" name="search" placeholder="Search by name..." />
+    <button type="submit">Filter</button>
+</form>
+<br/>
+<a asp-action="Create" class="btn btn-primary">Create New Product</a>
+<br/><br/>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Price</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Id</td>
+                <td>@item.Name</td>
+                <td>@item.Price</td>
+                <td>
+                    <!-- Посилання Edit, View, Delete -->
+                    <a href="/products/edit/@item.Id">Edit</a> |
+                    <a href="/products/@item.Id">View</a> |
+                    <a href="/products/delete/@item.Id">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
