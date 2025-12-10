@@ -3,21 +3,36 @@
 
 <h1>Product List</h1>
 
-<!-- Форма фільтрації -->
-<form method="get" asp-action="Index">
-    <input type="text" name="search" placeholder="Search by name..." />
-    <button type="submit">Filter</button>
-</form>
-<br/>
-<a asp-action="Create" class="btn btn-primary">Create New Product</a>
-<br/><br/>
+<!-- ЧАСТИНА 1: Зміна цін категорій (Sprint 15) -->
+<div class="alert alert-secondary">
+    <h4>Bulk Edit Prices by Category:</h4>
+    <div>
+        <a href="/products/EditPrices?type=Toy">Edit Toys</a> | 
+        <a href="/products/EditPrices?type=Technique">Edit Technique</a> |
+        <a href="/products/EditPrices?type=Clothes">Edit Clothes</a> |
+        <a href="/products/EditPrices?type=Transport">Edit Transport</a>
+    </div>
+</div>
 
-<table class="table table-bordered">
-    <thead>
+<!-- ЧАСТИНА 2: Пошук -->
+<form method="get" asp-action="Index">
+    <div class="input-group mb-3" style="width: 300px;">
+        <input type="text" name="search" class="form-control" placeholder="Search by name..." />
+        <button type="submit" class="btn btn-outline-secondary">Filter</button>
+    </div>
+</form>
+
+<!-- ЧАСТИНА 3: Кнопка створення -->
+<a asp-action="Create" class="btn btn-primary mb-3">Create New Product</a>
+
+<!-- ЧАСТИНА 4: Таблиця (З новим полем Type) -->
+<table class="table table-bordered table-hover">
+    <thead class="thead-dark">
         <tr>
             <th>ID</th>
             <th>Name</th>
             <th>Price</th>
+            <th>Type</th> <!-- Важливо: Колонка Type -->
             <th>Actions</th>
         </tr>
     </thead>
@@ -28,11 +43,11 @@
                 <td>@item.Id</td>
                 <td>@item.Name</td>
                 <td>@item.Price</td>
+                <td>@item.Type</td>
                 <td>
-                    <!-- Посилання Edit, View, Delete -->
-                    <a href="/products/edit/@item.Id">Edit</a> |
-                    <a href="/products/@item.Id">View</a> |
-                    <a href="/products/delete/@item.Id">Delete</a>
+                    <a href="/products/edit/@item.Id" class="btn btn-sm btn-warning">Edit</a>
+                    <a href="/products/@item.Id" class="btn btn-sm btn-info">View</a>
+                    <a href="/products/delete/@item.Id" class="btn btn-sm btn-danger">Delete</a>
                 </td>
             </tr>
         }

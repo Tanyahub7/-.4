@@ -1,0 +1,41 @@
+@model List<ViewTask.Models.Product>
+@{ ViewData["Title"] = "Edit Prices"; }
+
+<h1>Edit Prices for Category</h1>
+
+<div asp-validation-summary="All" class="text-danger"></div>
+
+<form method="post">
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Price (Editable)</th>
+            </tr>
+        </thead>
+        <tbody>
+            @for (int i = 0; i < Model.Count; i++)
+            {
+                <tr>
+                    <td>
+                        <!-- Readonly ID -->
+                        <input asp-for="@Model[i].Id" readonly class="form-control-plaintext" />
+                    </td>
+                    <td>
+                        <!-- Readonly Name -->
+                        <input asp-for="@Model[i].Name" readonly class="form-control-plaintext" />
+                        <!-- Приховані поля, щоб валідація не ламалася -->
+                        <input type="hidden" asp-for="@Model[i].Type" />
+                        <input type="hidden" asp-for="@Model[i].Description" />
+                    </td>
+                    <td>
+                        <!-- Editable Price -->
+                        <input asp-for="@Model[i].Price" class="form-control" />
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+    <button type="submit" class="btn btn-primary">Save All Prices</button>
+</form>

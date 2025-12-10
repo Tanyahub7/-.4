@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("ViewTask")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+448017ddc5a31d1d2bb7f97a86c43d5fe183a4f7")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+4665a4202d2ed93e92b462715379b41f068d3390")]
 [assembly: System.Reflection.AssemblyProductAttribute("ViewTask")]
 [assembly: System.Reflection.AssemblyTitleAttribute("ViewTask")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

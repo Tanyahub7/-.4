@@ -1,0 +1,22 @@
+@model ViewTask.Models.UserViewModel
+@{ ViewData["Title"] = "Create User"; }
+
+<h1>Create User (Readonly)</h1>
+
+<form asp-action="Save" method="post">
+    <div class="form-group">
+        <label>Login:</label>
+        <!-- readonly атрибут -->
+        <input asp-for="Login" readonly class="form-control" />
+    </div>
+    <div class="form-group">
+        <label>Email:</label>
+        <input asp-for="Email" readonly class="form-control" />
+    </div>
+    <div class="form-group">
+        <label>Age:</label>
+        <input asp-for="Age" readonly class="form-control" />
+    </div>
+    <br/>
+    <button type="submit" class="btn btn-success">Save</button>
+</form>
